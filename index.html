@@ -68,8 +68,15 @@
     width:100%; padding:13px 14px; border-radius:var(--radius);
     border:1px solid var(--line); background:var(--surface); color:var(--text);
     font-size:15px; font-family:'Inter',sans-serif; margin-bottom:12px;
-  }
+}
   .gate-card input:focus{outline:none; border-color:var(--open);}
+  .gate-divider{
+    display:flex; align-items:center; gap:12px; margin:18px 0 14px;
+    color:var(--muted); font-size:12px; text-transform:uppercase; letter-spacing:.06em;
+  }
+  .gate-divider::before, .gate-divider::after{
+    content:""; flex:1; height:1px; background:var(--line);
+  }
   .btn{
     border:none; border-radius:var(--radius); padding:12px 18px;
     font-family:'Inter',sans-serif; font-weight:600; font-size:14px;
@@ -536,6 +543,16 @@
       Se connecter avec Discord
     </button>
     <p class="err" id="gateErr" style="display:none;">Connexion impossible. Réessaie ou contacte un coach.</p>
+        <div class="gate-divider"><span>ou</span></div>
+
+    <form id="passwordLoginForm">
+      <label class="field-label" for="gateEmail">Email</label>
+      <input type="email" id="gateEmail" autocomplete="email" required>
+      <label class="field-label" for="gatePassword">Mot de passe</label>
+      <input type="password" id="gatePassword" autocomplete="current-password" required>
+      <button class="btn btn-ghost" id="passwordLoginBtn" type="submit" style="width:100%;">Se connecter avec identifiants</button>
+    </form>
+    <p class="err" id="passwordLoginErr" style="display:none;">Email ou mot de passe incorrect.</p>
   </div>
 </div>
 
@@ -854,6 +871,23 @@
 
   document.getElementById('discordLoginBtn').addEventListener('click', ()=>{
     sbClient.auth.signInWithOAuth({ provider: 'discord', options: { redirectTo: window.location.origin + window.location.pathname } });
+  });
+    document.getElementById('passwordLoginForm').addEventListener('submit', async (e)=>{
+    e.preventDefault();
+    const passwordLoginErr = document.getElementById('passwordLoginErr');
+    passwordLoginErr.style.display = 'none';
+    const email = document.getElementById('gateEmail').value.trim();
+    const password = document.getElementById('gatePassword').value;
+    const btn = document.getElementById('passwordLoginBtn');
+    btn.disabled = true;
+    const { error } = await sbClient.auth.signInWithPassword({ email, password });
+    btn.disabled = false;
+    if(error){
+      passwordLoginErr.textContent = 'Email ou mot de passe incorrect.';
+      passwordLoginErr.style.display = 'block';
+      return;
+    }
+    checkAuthAndEnter();
   });
 
   async function checkAuthAndEnter(){
