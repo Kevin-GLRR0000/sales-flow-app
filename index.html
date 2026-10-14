@@ -1030,7 +1030,8 @@
   }
 
   async function sendAiMessage(){
-    const text = aiComposerInput.value.trim();
+  if(aiSendBtn.disabled) return;
+  const text = aiComposerInput.value.trim();
     if(!text) return;
     aiComposerInput.value = '';
     aiComposerInput.style.height = 'auto';
@@ -1038,7 +1039,7 @@
 
     const loadingDiv = document.createElement('div');
     loadingDiv.className = 'ai-msg loading';
-    loadingDiv.textContent = "Analyse en cours...";
+    loadingDiv.textContent = "Analyse en cours, ça peut prendre 1 à 2 minutes. Ne recharge pas la page.";
     aiChat.appendChild(loadingDiv);
     aiChat.scrollTop = aiChat.scrollHeight;
     aiSendBtn.disabled = true;
@@ -1058,8 +1059,13 @@
       });
       loadingDiv.remove();
       if(error){
-        addAiMessage('error', "Erreur : impossible de contacter l'IA pour le moment.");
-      } else if(data && data.error){
+  let msg = "Erreur : impossible de contacter l'IA pour le moment.";
+  try {
+    const body = await error.context.json();
+    if(body && body.error) msg = body.error;
+  } catch(_){}
+  addAiMessage('error', msg);
+} else if(data && data.error){
         addAiMessage('error', data.error);
       } else if(data && data.reply){
         addAiMessage('ai', data.reply);
