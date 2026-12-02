@@ -334,5 +334,40 @@
     console.log('TODO: déclencher le flux OAuth Discord ici.');
   });
 </script>
+
+<!-- Bascule vers la nouvelle app Sales Flow (décembre 2026) : fenêtre qui recouvre l'ancien outil et envoie les élèves
+     créer leur compte sur app.salesflowagency.com. Impossible de la fermer : l'ancien outil n'est plus utilisé. -->
+<style>
+  .sfx-overlay{position:fixed;inset:0;z-index:2147483647;display:flex;align-items:center;justify-content:center;padding:24px;
+    background:rgba(0,0,0,.82);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);font-family:Inter,system-ui,sans-serif}
+  .sfx-card{width:100%;max-width:440px;background:#0B0B0B;border:1px solid rgba(255,5,0,.55);border-radius:20px;padding:32px 28px;
+    color:#F5F5F3;text-align:center;box-shadow:0 0 0 1px rgba(255,5,0,.25),0 0 24px -2px rgba(255,5,0,.5),0 0 64px -8px rgba(255,5,0,.35)}
+  .sfx-badge{display:inline-block;font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:#FF5A55;margin-bottom:14px}
+  .sfx-title{font-family:"Space Grotesk",Inter,sans-serif;font-size:26px;line-height:1.2;font-weight:700;margin:0 0 12px}
+  .sfx-text{font-size:15px;line-height:1.6;color:#B9B9BC;margin:0 0 8px}
+  .sfx-list{text-align:left;font-size:14px;line-height:1.7;color:#D8D8DA;margin:16px 0 22px;padding-left:20px}
+  .sfx-btn{display:block;width:100%;box-sizing:border-box;padding:14px 18px;border-radius:12px;font-weight:600;font-size:15px;
+    text-decoration:none;background:#FF0500;color:#fff;margin-bottom:10px}
+  .sfx-btn:hover{background:#E00400}
+  .sfx-btn:focus-visible,.sfx-link:focus-visible{outline:2px solid #fff;outline-offset:3px}
+  .sfx-link{display:inline-block;font-size:14px;color:#F5F5F3;text-decoration:underline;text-underline-offset:4px}
+  .sfx-note{font-size:12px;color:#87878A;margin-top:16px}
+</style>
+<div class="sfx-overlay" role="dialog" aria-modal="true" aria-labelledby="sfx-title">
+  <div class="sfx-card">
+    <span class="sfx-badge">Nouveau</span>
+    <h2 class="sfx-title" id="sfx-title">La nouvelle application Sales Flow est là 🚀</h2>
+    <p class="sfx-text">Le planning des roleplays et les outils IA déménagent dans ton espace élève :</p>
+    <ul class="sfx-list">
+      <li>le planning des roleplays (avec ton Google Agenda si tu veux)</li>
+      <li>l'IA Mindset &amp; objections et la review de call</li>
+      <li>ton EOW de la semaine</li>
+    </ul>
+    <a class="sfx-btn" href="https://app.salesflowagency.com/inscription">Créer mon compte</a>
+    <a class="sfx-link" href="https://app.salesflowagency.com/connexion">J'ai déjà un compte</a>
+    <p class="sfx-note">Utilise l'e-mail de ton inscription à Sales Flow. Tes roleplays déjà réservés t'y attendent.</p>
+  </div>
+</div>
+<script>document.documentElement.style.overflow="hidden";document.body.style.overflow="hidden";</script>
 </body>
 </html>
